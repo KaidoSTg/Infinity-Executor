@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090710">
+<title>INFINITY EXECUTOR</title>
+<style>
+:root{--bg:#090710;--panel:#12101d;--panel2:#191528;--purple:#a855f7;--green:#49f5a5;--muted:#aaa2bc;--line:#302642}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#26103d 0,transparent 35%),var(--bg);color:#f7f2ff;font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,20px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#090710eF;backdrop-filter:blur(12px);z-index:4}
+.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand span{color:var(--green)}.brand b{color:var(--purple)}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}button:hover,.btn:hover{border-color:var(--purple);transform:translateY(-1px)}.primary{background:linear-gradient(100deg,#7c2bd4,#4cdd99);color:#080610;border:0}.wrap{width:min(1120px,92vw);margin:auto}
+.hero{padding:65px 0 36px;text-align:center}.eyebrow{color:var(--green);font-weight:800;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.03;margin:14px 0;background:linear-gradient(90deg,#fff,#c084fc,#56f5ad);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:650px;margin:0 auto 22px}.pills{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:#d7cbe9;font-size:12px}
+.layout{display:grid;grid-template-columns:1.45fr .8fr;gap:18px;margin:22px auto 60px}.card{background:linear-gradient(145deg,#171323,#100e18);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 15px 45px #0004}.card h2{margin:0 0 12px;font-size:17px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.toolbar .spacer{flex:1}
+textarea{width:100%;min-height:270px;resize:vertical;background:#08070e;color:#e9dfff;border:1px solid #38284d;border-radius:12px;padding:16px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none}textarea:focus{border-color:var(--purple)}.output{margin-top:12px;background:#08070e;border:1px solid var(--line);border-radius:11px;padding:12px;min-height:75px;color:var(--green);white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace}.muted{color:var(--muted);font-size:12px}.script-list{display:grid;gap:9px}.script{padding:12px;background:#0d0b14;border:1px solid var(--line);border-radius:11px}.script strong{display:block}.script small{color:var(--muted)}.script-actions{display:flex;gap:7px;margin-top:9px}.script-actions button{font-size:12px;padding:7px 9px}.section{margin:18px 0 8px}.notice{border-left:3px solid var(--green);padding:10px 12px;background:#102018;border-radius:7px;color:#c9f8dd;font-size:12px;margin-top:13px}footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.hero{padding-top:42px}header{padding:14px 4vw}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand">INFINITY <b>EXECUTOR</b><span> ✦</span></div><div style="display:flex;gap:8px"><button id="langBtn">FR</button><button onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})" data-i="openEditor">Open editor</button></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">INFINITY NEVER STOPS</div><h1>CREATE. TEST. REPEAT.</h1><p data-i="subtitle">Your dark-mode Lua workspace for learning, experimenting and organizing scripts.</p><button class="primary" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})" data-i="start">Launch workspace ↗</button><div class="pills"><span class="pill">LUA WORKSPACE</span><span class="pill">SCRIPT LIBRARY</span><span class="pill">BLACK / PURPLE / GREEN</span></div></section>
+<section class="layout">
+<div class="card" id="editor"><div class="toolbar"><h2 data-i="editorTitle">Lua editor</h2><span class="spacer"></span><button id="copyBtn" data-i="copy">Copy</button><button id="clearBtn" data-i="clear">Clear</button><button id="downloadBtn" data-i="download">Download .lua</button><button class="primary" id="runBtn" data-i="run">Run preview ▶</button></div>
+<textarea id="code" spellcheck="false">print("Hello from Infinity Executor!")
+
+-- Try simple print statements and arithmetic:
+print(5 + 5)
+print("Keep creating!")</textarea>
+<div class="muted" data-i="editorHint">Local practice editor. The preview supports print() and basic arithmetic examples.</div>
+<div class="output" id="output">INFINITY READY_</div>
+<div class="notice" data-i="safeNote">This is an independent Lua learning preview. It does not attach to Roblox, inject code, bypass protections, or run Roblox exploit scripts.</div>
+</div>
+<aside>
+<div class="card"><h2 data-i="libraryTitle">Script library</h2><p class="muted" data-i="libraryHint">Starter examples you can load into the editor.</p><div class="script-list" id="scripts"></div></div>
+<div class="card section"><h2 data-i="toolsTitle">Your workspace</h2><div class="script-list">
+<div class="script"><strong data-i="importTitle">Import a .lua file</strong><small data-i="importHint">Load a local Lua text file into the editor.</small><input id="fileInput" type="file" accept=".lua,.txt,text/plain" style="margin-top:9px;width:100%;color:#cfc4df"></div>
+<div class="script"><strong data-i="favoritesTitle">Favorites</strong><small id="favCount">0 saved</small></div>
+</div></div>
+</aside>
+</section>
+</main>
+<footer>INFINITY EXECUTOR · Fan-made independent Lua practice interface · Not affiliated with Roblox</footer>
+<script>
+const translations={
+en:{openEditor:"Open editor",subtitle:"Your dark-mode Lua workspace for learning, experimenting and organizing scripts.",start:"Launch workspace ↗",editorTitle:"Lua editor",copy:"Copy",clear:"Clear",download:"Download .lua",run:"Run preview ▶",editorHint:"Local practice editor. The preview supports print() and basic arithmetic examples.",safeNote:"This is an independent Lua learning preview. It does not attach to Roblox, inject code, bypass protections, or run Roblox exploit scripts.",libraryTitle:"Script library",libraryHint:"Starter examples you can load into the editor.",toolsTitle:"Your workspace",importTitle:"Import a .lua file",importHint:"Load a local Lua text file into the editor.",favoritesTitle:"Favorites",saved:"saved",loaded:"Loaded",copied:"Copied to clipboard!",empty:"Editor is empty.",preview:"Preview output",error:"Preview supports print() with text or basic arithmetic only. This is not a full Lua runtime.",scripts:[["Hello world","A first Lua print example."],["Math practice","A tiny arithmetic example."],["Variables","Learn local variables."]]},
+fr:{openEditor:"Ouvrir l’éditeur",subtitle:"Votre espace Lua sombre pour apprendre, expérimenter et organiser vos scripts.",start:"Ouvrir l’espace ↗",editorTitle:"Éditeur Lua",copy:"Copier",clear:"Effacer",download:"Télécharger .lua",run:"Lancer l’aperçu ▶",editorHint:"Éditeur local. L’aperçu prend en charge print() et des exemples de calculs simples.",safeNote:"Ceci est un aperçu pédagogique Lua indépendant. Il ne se connecte pas à Roblox, n’injecte pas de code, ne contourne pas les protections et n’exécute pas de scripts de triche Roblox.",libraryTitle:"Bibliothèque de scripts",libraryHint:"Exemples à charger dans l’éditeur.",toolsTitle:"Votre espace",importTitle:"Importer un fichier .lua",importHint:"Charger un fichier Lua local dans l’éditeur.",favoritesTitle:"Favoris",saved:"enregistrés",loaded:"Chargé",copied:"Copié !",empty:"L’éditeur est vide.",preview:"Résultat de l’aperçu",error:"L’aperçu prend uniquement en charge print() avec du texte ou des calculs simples. Ce n’est pas un moteur Lua complet.",scripts:[["Bonjour","Un premier exemple avec print."],["Calculs","Un petit exemple de calcul."],["Variables","Découvrir les variables locales."]]}
+};
+let lang="en",favorites=new Set();
+const examples=[
+'print("Hello, world!")',
+'print(5 + 5)\nprint(12 * 3)\nprint(100 / 4)',
+'local playerName = "Player"\nlocal level = 10\nprint(playerName)\nprint(level)'
+];
+const $=id=>document.getElementById(id);
+function render(){const t=translations[lang];document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(t[k])el.textContent=t[k]});$("langBtn").textContent=lang==="en"?"FR":"EN";$("scripts").innerHTML="";t.scripts.forEach((s,i)=>{const d=document.createElement("div");d.className="script";d.innerHTML=`<strong>${s[0]}</strong><small>${s[1]}</small><div class="script-actions"><button data-load="${i}">${t.loaded}</button><button data-fav="${i}">☆</button></div>`;$("scripts").appendChild(d)});$("favCount").textContent=favorites.size+" "+t.saved;}
+$("langBtn").onclick=()=>{lang=lang==="en"?"fr":"en";render()};
+$("scripts").onclick=e=>{const i=e.target.dataset.load;if(i!==undefined){$("code").value=examples[i];$("output").textContent=translations[lang].loaded+" ✓"}const f=e.target.dataset.fav;if(f!==undefined){favorites.has(f)?favorites.delete(f):favorites.add(f);$("favCount").textContent=favorites.size+" "+translations[lang].saved;e.target.textContent=favorites.has(f)?"★":"☆"}};
+$("clearBtn").onclick=()=>{$("code").value="";$("output").textContent=translations[lang].empty};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);$("output").textContent=translations[lang].copied}catch{$("output").textContent="Clipboard unavailable — select and copy the code."}};
+$("downloadBtn").onclick=()=>{const blob=new Blob([$("code").value],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="infinity-script.lua";a.click();URL.revokeObjectURL(a.href)};
+$("fileInput").onchange=async e=>{const f=e.target.files[0];if(f){$("code").value=await f.text();$("output").textContent=translations[lang].loaded+" ✓"}};
+function arithmetic(s){if(!/^[\d\s.+\-*/()%]+$/.test(s))throw Error("unsupported");return Function('"use strict";return ('+s+')')()}
+$("runBtn").onclick=()=>{const src=$("code").value,lines=src.split(/\r?\n/),out=[];try{for(const line of lines){const s=line.trim();if(!s||s.startsWith("--")||s.startsWith("local "))continue;const m=s.match(/^print\s*\((.*)\)\s*;?$/);if(!m)throw Error("unsupported");let v=m[1].trim();if(/^(['"]).*\1$/.test(v))out.push(v.slice(1,-1));else out.push(String(arithmetic(v)));} $("output").textContent=(translations[lang].preview+":\n")+(out.join("\n")||"(no output)")}catch{$("output").textContent=translations[lang].error}};
+render();
+</script>
+</body></html>
